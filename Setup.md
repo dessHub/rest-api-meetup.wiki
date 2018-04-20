@@ -25,16 +25,21 @@ Lets go ahead and fill update the our `server.js` file with the following code. 
 
     `const express = require('express');
      const bodyParser = require('body-parser');
+     const morgan  = require('morgan');
      const app = express();
      // const mongoose = require('mongoose');
      const router = require('./controllers/userController');
-
+     
+     // log every request to the console 
+     app.use(morgan('dev'));
+     
+     //  parse application/json
      app.use(bodyParser.urlencoded({ extended: true }));
      app.use(bodyParser.json());
      const port = process.env.PORT || 8000;
 
      // all other code will go here 
-    app.use(router);
+     app.use(router);
 
     app.listen(port);
     console.log('REST API is runnning at ' + port);
@@ -51,15 +56,20 @@ At the top we require/import the dependecies required by the app.
      // const mongoose = require('mongoose'); // We commenting out this for now.
     `
 Lets install the above packages with following command:
+
     `$ npm install express body-parser morgan ejs --save` 
  
-After importing all the required packages , we now assign `http port` and use `body-parser` to parse incoming  **JSON** data.  
+After importing all the required packages , we now use morgan to log all our server activities on the console , assign `http port` and use `body-parser` to parse incoming  **JSON** data.  
 
-    ` app.use(bodyParser.urlencoded({ extended: true }));`
+     `// log every request to the console` 
+     `app.use(morgan('dev'));`
+
+     `app.use(bodyParser.urlencoded({ extended: true }));`
      `app.use(bodyParser.json());`
      `const port = process.env.PORT || 8000;`
 
 Finally we start the server  
+
      `app.listen(port);`
 
 ### Next we look at **Controllers**

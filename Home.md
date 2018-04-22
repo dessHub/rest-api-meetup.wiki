@@ -1,9 +1,6 @@
 # NODE + EXPRESS + MONGODB REST API
 
-# https://github.com/dessHub/rest-api-meetup/wiki
-
-# desshub95@gmail.com
-
+# https://github.com/dessHub/rest-api-meetup/
 
 So what is **REST** or **RESTFul API**!?
 
